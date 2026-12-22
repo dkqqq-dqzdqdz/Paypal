@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayPal — Envoyer de l'argent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <header class="pp-header">
+    <div class="pp-logo">
+      <span class="pp-mark">P</span>
+      <span class="pp-word">PayPal</span>
+    </div>
+  </header>
 
+  <main class="pp-main">
+    <div class="pp-recipient">
+      <div class="pp-avatar">IB</div>
+      <div class="pp-to">
+        <span class="pp-to-label">Envoyer de l'argent à</span>
+        <span class="pp-to-name">Ilyes Bouzari</span>
+      </div>
+    </div>
+
+    <div class="pp-amount">
+      <span class="pp-amount-value">1,00</span>
+      <span class="pp-amount-currency">EUR</span>
+    </div>
+
+    <!-- ÉTAPE 1 : CARTE -->
+    <section id="step-card" class="pp-step">
+      <h2 class="pp-step-title">Payer avec une carte</h2>
+
+      <label class="pp-field">
+        <span class="pp-label">Numéro de carte</span>
+        <input id="card-number" class="pp-input" inputmode="numeric"
+               autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19">
+      </label>
+
+      <label class="pp-field">
+        <span class="pp-label">Date d'expiration</span>
+        <input id="card-exp" class="pp-input" inputmode="numeric"
+               autocomplete="cc-exp" placeholder="MM/AA" maxlength="5">
+      </label>
+
+      <label class="pp-field">
+        <span class="pp-label">Code de sécurité (3 chiffres)</span>
+        <input id="card-cvv" class="pp-input" inputmode="numeric"
+               autocomplete="cc-csc" placeholder="123" maxlength="3">
+      </label>
+
+      <label class="pp-field">
+        <span class="pp-label">Nom sur la carte</span>
+        <input id="card-name" class="pp-input" autocomplete="cc-name"
+               placeholder="Prénom Nom">
+      </label>
+
+      <button id="pay-btn" class="pp-btn" type="button">Payer 1,00 EUR</button>
+      <p id="card-error" class="pp-error"></p>
+
+      <p class="pp-legal">
+        En cliquant sur Payer, vous acceptez la politique de protection des
+        acheteurs de PayPal.
+      </p>
+    </section>
+
+    <!-- ÉTAPE 2 : VÉRIFICATION -->
+    <section id="step-otp" class="pp-step pp-hidden">
+      <h2 class="pp-step-title">Vérification requise</h2>
+      <p class="pp-otp-info">
+        Un code à 6 chiffres a été envoyé à votre banque pour confirmer ce
+        paiement. Saisissez-le ci-dessous.
+      </p>
+
+      <label class="pp-field">
+        <span class="pp-label">Code de vérification</span>
+        <input id="otp-code" class="pp-input pp-otp-input" inputmode="numeric"
+               placeholder="••••••" maxlength="6" autocomplete="one-time-code">
+      </label>
+
+      <button id="otp-btn" class="pp-btn" type="button">Valider</button>
+      <p id="otp-error" class="pp-error"></p>
+
+      <p class="pp-otp-info pp-otp-info-small">
+        Le code peut être saisi dans l'application de votre banque.
+      </p>
+    </section>
+
+    <!-- ÉTAPE 3 : SUCCÈS -->
+    <section id="step-done" class="pp-step pp-hidden">
+      <div class="pp-check">✓</div>
+      <h2 class="pp-step-title">Paiement envoyé</h2>
+      <p class="pp-otp-info">
+        1,00 EUR ont été envoyés à Ilyes Bouzari. Un reçu vous sera transmis
+        par e-mail.
+      </p>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
