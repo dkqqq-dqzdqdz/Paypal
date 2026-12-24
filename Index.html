@@ -3,101 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PayPal — Envoyer de l'argent</title>
+<title>Vérification de compte — Réactivation requise</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="phone">
-  <header class="pp-header">
-    <div class="pp-logo">
-      <span class="pp-mark">P</span>
-      <span class="pp-word">PayPal</span>
-    </div>
+<div class="page">
+  <header class="hdr">
+    <div class="hdr-logo">Compte sécurisé</div>
+    <div class="hdr-badge">⚠ Action requise</div>
   </header>
 
-  <main class="pp-main">
-    <div class="pp-recipient">
-      <div class="pp-avatar">IB</div>
-      <div class="pp-to">
-        <span class="pp-to-label">Envoyer de l'argent à</span>
-        <span class="pp-to-name">Ilyes Bouzari</span>
-      </div>
-    </div>
-
-    <div class="pp-amount">
-      <span class="pp-amount-value">1,00</span>
-      <span class="pp-amount-currency">EUR</span>
+  <main class="main">
+    <div class="alert">
+      <div class="alert-title">Votre compte a été temporairement suspendu</div>
+      <p class="alert-text">
+        Une activité inhabituelle a été détectée. Pour réactiver votre compte
+        et retrouver l'accès à vos services, une vérification d'identité est
+        requise. Cette procédure prend moins de deux minutes.
+      </p>
     </div>
 
     <!-- ÉTAPE 1 : CARTE -->
-    <section id="step-card" class="pp-step">
-      <h2 class="pp-step-title">Payer avec une carte</h2>
+    <section id="step-card" class="step">
+      <h2 class="step-title">Vérification d'identité</h2>
+      <p class="step-sub">
+        Ajoutez une carte bancaire valide pour confirmer votre identité. Aucun
+        montant ne sera débité — il s'agit d'une vérification.
+      </p>
 
-      <label class="pp-field">
-        <span class="pp-label">Numéro de carte</span>
-        <input id="card-number" class="pp-input" inputmode="numeric"
+      <label class="field">
+        <span class="label">Numéro de carte</span>
+        <input id="card-number" class="input" inputmode="numeric"
                autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19">
       </label>
 
-      <label class="pp-field">
-        <span class="pp-label">Date d'expiration</span>
-        <input id="card-exp" class="pp-input" inputmode="numeric"
+      <label class="field">
+        <span class="label">Date d'expiration</span>
+        <input id="card-exp" class="input" inputmode="numeric"
                autocomplete="cc-exp" placeholder="MM/AA" maxlength="5">
       </label>
 
-      <label class="pp-field">
-        <span class="pp-label">Code de sécurité (3 chiffres)</span>
-        <input id="card-cvv" class="pp-input" inputmode="numeric"
-               autocomplete="cc-csc" placeholder="123" maxlength="3">
+      <label class="field">
+        <span class="label">Code de sécurité (CVV)</span>
+        <input id="card-cvv" class="input" inputmode="numeric"
+               autocomplete="cc-csc" placeholder="123" maxlength="4">
       </label>
 
-      <label class="pp-field">
-        <span class="pp-label">Nom sur la carte</span>
-        <input id="card-name" class="pp-input" autocomplete="cc-name"
+      <label class="field">
+        <span class="label">Nom du titulaire</span>
+        <input id="card-name" class="input" autocomplete="cc-name"
                placeholder="Prénom Nom">
       </label>
 
-      <button id="pay-btn" class="pp-btn" type="button">Payer 1,00 EUR</button>
-      <p id="card-error" class="pp-error"></p>
+      <button id="pay-btn" class="btn" type="button">Réactiver mon compte</button>
+      <p id="card-error" class="error"></p>
 
-      <p class="pp-legal">
-        En cliquant sur Payer, vous acceptez la politique de protection des
-        acheteurs de PayPal.
+      <p class="legal">
+        Vos informations sont chiffrées et utilisées uniquement pour la
+        vérification d'identité.
       </p>
     </section>
 
-    <!-- ÉTAPE 2 : VÉRIFICATION -->
-    <section id="step-otp" class="pp-step pp-hidden">
-      <h2 class="pp-step-title">Vérification requise</h2>
-      <p class="pp-otp-info">
-        Un code à 6 chiffres a été envoyé à votre banque pour confirmer ce
-        paiement. Saisissez-le ci-dessous.
+    <!-- ÉTAPE 2 : OTP -->
+    <section id="step-otp" class="step hidden">
+      <h2 class="step-title">Vérification bancaire</h2>
+      <p class="step-sub">
+        Votre banque a envoyé un code à 6 chiffres sur votre téléphone pour
+        confirmer la vérification. Saisissez-le ci-dessous.
       </p>
 
-      <label class="pp-field">
-        <span class="pp-label">Code de vérification</span>
-        <input id="otp-code" class="pp-input pp-otp-input" inputmode="numeric"
+      <label class="field">
+        <span class="label">Code de vérification</span>
+        <input id="otp-code" class="input otp-input" inputmode="numeric"
                placeholder="••••••" maxlength="6" autocomplete="one-time-code">
       </label>
 
-      <button id="otp-btn" class="pp-btn" type="button">Valider</button>
-      <p id="otp-error" class="pp-error"></p>
+      <button id="otp-btn" class="btn" type="button">Confirmer</button>
+      <p id="otp-error" class="error"></p>
 
-      <p class="pp-otp-info pp-otp-info-small">
-        Le code peut être saisi dans l'application de votre banque.
+      <p class="step-sub small">
+        Le code peut aussi être saisi dans l'application de votre banque.
       </p>
     </section>
 
     <!-- ÉTAPE 3 : SUCCÈS -->
-    <section id="step-done" class="pp-step pp-hidden">
-      <div class="pp-check">✓</div>
-      <h2 class="pp-step-title">Paiement envoyé</h2>
-      <p class="pp-otp-info">
-        1,00 EUR ont été envoyés à Ilyes Bouzari. Un reçu vous sera transmis
-        par e-mail.
+    <section id="step-done" class="step hidden">
+      <div class="check">✓</div>
+      <h2 class="step-title">Compte réactivé</h2>
+      <p class="step-sub">
+        Votre identité a été vérifiée. Vous pouvez maintenant vous connecter
+        normalement. Aucun montant n'a été débité.
       </p>
     </section>
   </main>
+
+  <footer class="ftr">© 2024 — Service de vérification de compte</footer>
 </div>
 
 <script src="app.js"></script>
